@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Update Vehicle</title>
+</head>
+<body style="text-align: center; font-family: Arial;">
+	<h2>Update Vehicle</h2>
+	<form action="/update" method="post">
+		<input type="hidden" name="id" th:value="${vehicle.id}">
+		Model: <input type="text" name="model" th:value="${vehicle.model}"
+			required><br>
+		<br> Brand: <input type="text" name="brand"
+			th:value="${vehicle.brand}" required><br>
+		<br> Year: <input type="number" name="year"
+			th:value="${vehicle.year}" required><br>
+		<br> Owner: <input type="text" name="ownerName"
+			th:value="${vehicle.ownerName}" required><br>
+		<br>
+		<button type="submit">Update</button>
+	</form>
+	<br>
+	<a href="/view">⬅ Back</a>
+</body>
+</html>

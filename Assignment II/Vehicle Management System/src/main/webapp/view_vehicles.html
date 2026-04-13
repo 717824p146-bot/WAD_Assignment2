@@ -1,0 +1,113 @@
+<!DOCTYPEhtml>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>View Vehicles</title>
+<style>
+body {
+	font-family: Arial;
+	text-align: center;
+	background-color: #f2f2f2;
+}
+
+h2 {
+	color: #333;
+}
+
+table {
+	margin: auto;
+	border-collapse: collapse;
+	width: 80%;
+	background: white;
+}
+
+th, td {
+	padding: 10px;
+	border: 1px solid black;
+}
+
+th {
+	background-color: black;
+	color: white;
+}
+
+a {
+	text-decoration: none;
+	padding: 6px 10px;
+	margin: 2px;
+	border-radius: 5px;
+}
+
+.edit {
+	background-color: orange;
+	color: white;
+}
+
+.delete {
+	background-color: red;
+	color: white;
+}
+
+.add-btn {
+	background-color: green;
+	color: white;
+	padding: 10px;
+}
+
+.search-box {
+	margin: 20px;
+}
+
+input {
+	padding: 5px;
+}
+
+button {
+	padding: 6px 10px;
+}
+</style>
+</head>
+<body>
+	<h2>Vehicle List</h2>
+	<!--
+SEARCH-->
+	<div class="search-box">
+		<form action="/search" method="get">
+			<label>Search by Brand:</label> <input type="text" name="brand"
+				placeholder="Enter brand" required>
+			<button type="submit">Search</button>
+		</form>
+	</div>
+	<!-- ➕ ADDBUTTON-->
+	<a href="/add" class="add-btn">Add New Vehicle</a>
+	<br>
+	<br>
+	<!-- VEHICLE TABLE-->
+	<table>
+		<tr>
+			<th>ID</th>
+			<th>Model</th>
+			<th>Brand</th>
+			<th>Year</th>
+			<th>Owner</th>
+			<th>Actions</th>
+		</tr>
+		<tr th:each="v : ${vehicles}">
+			<td th:text="${v.id}"></td>
+			<td th:text="${v.model}"></td>
+			<td th:text="${v.brand}"></td>
+			<td th:text="${v.year}"></td>
+			<td th:text="${v.ownerName}"></td>
+			<td>
+				<!--
+EDIT--> <a th:href="@{/edit/{id}(id=${v.id})}" class="edit">Edit</a> <!--
+DELETE--> <a th:href="@{/delete/{id}(id=${v.id})}" class="delete"
+				onclick="return confirm('Are you sure you want to delete?')">
+					Delete </a>
+			</td>
+		</tr>
+	</table>
+	<br>
+	<br>
+	<a href="/"> Back to Home</a>
+</body>
+</html>
